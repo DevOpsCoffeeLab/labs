@@ -32,6 +32,7 @@ cd lab-01-pods-vs-containers && cat README.md
 | # | Lab | Topic | Level |
 |---|-----|-------|-------|
 | 01 | [Pods vs containers](./lab-01-pods-vs-containers) | Kubernetes — multi-container Pods | Beginner |
+| 02 | [Deployments and ReplicaSets](./lab-02-deployments-replicas) | Kubernetes — self-healing, rolling update, rollback | Beginner |
 
 *(this table grows with every new lab published)*
 
