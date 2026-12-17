@@ -1,47 +1,47 @@
 # DevOpsCoffeeLab — Labs
 
-Des labs pratiques pour apprendre Kubernetes, Helm, ArgoCD et l'IaC en manipulant de vrais clusters — pas en cochant des cases de QCM.
+Hands-on labs to learn Kubernetes, Helm, ArgoCD and IaC by working on real clusters — not by ticking boxes in a quiz.
 
-Chaque lab est indépendant : un énoncé, un manifest de départ à compléter, un script de vérification automatique, et une solution de référence en dernier recours.
+Each lab is self-contained: a problem statement, a starter manifest to complete, an automatic verification script, and a reference solution as a last resort.
 
-## Labs disponibles
+## Available labs
 
-| # | Lab | Thème | Niveau |
-|---|-----|-------|--------|
-| 01 | [Pods vs conteneurs](./lab-01-pods-vs-containers) | Kubernetes — Pods multi-conteneurs | Débutant |
+| # | Lab | Topic | Level |
+|---|-----|-------|-------|
+| 01 | [Pods vs containers](./lab-01-pods-vs-containers) | Kubernetes — multi-container Pods | Beginner |
 
-*(cette table grandit à chaque nouveau lab publié)*
+*(this table grows with every new lab published)*
 
-## Comment utiliser un lab
+## How to use a lab
 
-1. Va dans le dossier du lab qui t'intéresse
-2. Lis son `README.md` — chaque lab a son propre contexte, ses objectifs et ses prérequis
-3. Complète les fichiers marqués `# TODO`
-4. Lance le script `verify/verify.sh` du lab pour valider ton travail automatiquement
-5. Si tu es bloqué, la solution de référence est dans le dossier `solution/` — mais essaie sérieusement avant
+1. Go to the folder of the lab you are interested in
+2. Read its `README.md` — each lab has its own context, objectives and prerequisites
+3. Complete the files marked `# TODO`
+4. Run the lab's `verify/verify.sh` script to validate your work automatically
+5. If you are stuck, the reference solution is in the `solution/` folder — but make a serious attempt first
 
-## Convention de structure
+## Structure convention
 
-Chaque lab suit la même organisation :
+Every lab follows the same layout:
 
 ```
-lab-XX-nom-du-lab/
-├── README.md              # contexte, objectifs, étapes
-├── manifests/              # fichiers de départ avec des TODO
+lab-XX-lab-name/
+├── README.md              # context, objectives, steps
+├── manifests/             # starter files with TODOs
 ├── verify/
-│   └── verify.sh           # script de vérification automatique
-└── solution/                # solution de référence
+│   └── verify.sh          # automatic verification script
+└── solution/              # reference solution
 ```
 
-## Prérequis généraux
+## General prerequisites
 
-- `kubectl` configuré sur un cluster local ([kind](https://kind.sigs.k8s.io/), [minikube](https://minikube.sigs.k8s.io/), ou Docker Desktop)
-- Pour les futurs labs Helm/ArgoCD : `helm` et/ou `argocd` CLI installés (précisé lab par lab)
+- `kubectl` configured against a local cluster ([kind](https://kind.sigs.k8s.io/), [minikube](https://minikube.sigs.k8s.io/), or Docker Desktop)
+- For the upcoming Helm/ArgoCD labs: `helm` and/or the `argocd` CLI installed (specified lab by lab)
 
-## Contribuer / workflow de développement
+## Contributing / development workflow
 
-Ce repo suit une convention de branches et de commits stricte. Voir [CONTRIBUTING.md](./CONTRIBUTING.md) pour le détail complet.
+This repo follows a strict branch and commit convention. See [CONTRIBUTING.md](./CONTRIBUTING.md) for the full details.
 
-## Une question, un bug, une idée de lab ?
+## A question, a bug, a lab idea?
 
-Ouvre une issue sur ce repo, ou viens en discuter sur [LinkedIn — DevOpsCoffeeLab](https://linkedin.com/company/devopscoffeelab).
+Open an issue on this repo, or come and discuss it on [LinkedIn — DevOpsCoffeeLab](https://linkedin.com/company/devopscoffeelab).
