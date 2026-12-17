@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Lab 01 — Pourquoi un Pod n'est pas un conteneur
-# Script de vérification automatique
+# Lab 01 — Why a Pod is not a container
+# Automatic verification script
 
 set -uo pipefail
 
@@ -22,51 +22,51 @@ check() {
   fi
 }
 
-echo "🔍 Vérification du Lab 01 — Pods multi-conteneurs"
+echo "🔍 Lab 01 verification — Multi-container Pods"
 echo "-------------------------------------------------"
 
-check "kubectl est installé et accessible" \
+check "kubectl is installed and available" \
   "command -v kubectl"
 
-check "Le namespace '$NAMESPACE' existe" \
+check "Namespace '$NAMESPACE' exists" \
   "kubectl get namespace $NAMESPACE"
 
-check "Le Pod '$POD_NAME' existe dans le namespace" \
+check "Pod '$POD_NAME' exists in the namespace" \
   "kubectl get pod $POD_NAME -n $NAMESPACE"
 
-check "Le Pod est à l'état Running" \
+check "Pod is in Running state" \
   "[[ \"\$(kubectl get pod $POD_NAME -n $NAMESPACE -o jsonpath='{.status.phase}' 2>/dev/null)\" == 'Running' ]]"
 
-check "Le Pod contient exactement 2 conteneurs" \
+check "Pod contains exactly 2 containers" \
   "[[ \"\$(kubectl get pod $POD_NAME -n $NAMESPACE -o jsonpath='{.spec.containers[*].name}' 2>/dev/null | wc -w)\" -eq 2 ]]"
 
-check "Le conteneur 'web' est présent" \
+check "Container 'web' is present" \
   "kubectl get pod $POD_NAME -n $NAMESPACE -o jsonpath='{.spec.containers[*].name}' 2>/dev/null | grep -qw web"
 
-check "Le conteneur 'logger' est présent" \
+check "Container 'logger' is present" \
   "kubectl get pod $POD_NAME -n $NAMESPACE -o jsonpath='{.spec.containers[*].name}' 2>/dev/null | grep -qw logger"
 
-check "Un volume 'shared-logs' est déclaré sur le Pod" \
+check "A 'shared-logs' volume is declared on the Pod" \
   "kubectl get pod $POD_NAME -n $NAMESPACE -o jsonpath='{.spec.volumes[*].name}' 2>/dev/null | grep -qw shared-logs"
 
 echo "-------------------------------------------------"
-echo "⏳ Attente de quelques lignes de log côté conteneur 'logger'..."
+echo "⏳ Waiting for a few log lines from the 'logger' container..."
 sleep 6
 
-check "Le fichier de log partagé existe et n'est pas vide (lu depuis 'web')" \
+check "Shared log file exists and is not empty (read from 'web')" \
   "kubectl exec -n $NAMESPACE $POD_NAME -c web -- sh -c 'test -s /var/log/shared/access.log'"
 
 echo "-------------------------------------------------"
-echo "Résultat : $PASS réussi(s) / $((PASS + FAIL)) test(s)"
+echo "Result: $PASS passed / $((PASS + FAIL)) test(s)"
 echo ""
 
 if [[ $FAIL -eq 0 ]]; then
-  echo "🎉 Lab validé ! Le conteneur 'web' peut lire les logs écrits par 'logger'"
-  echo "   — la preuve que les deux partagent bien un volume et un cycle de vie,"
-  echo "   sans jamais communiquer via le réseau."
+  echo "🎉 Lab validated! The 'web' container can read the logs written by 'logger'"
+  echo "   — proof that the two share a volume and a lifecycle,"
+  echo "   without ever communicating over the network."
   exit 0
 else
-  echo "🔧 Certains checks échouent encore. Regarde les ❌ ci-dessus et relis"
-  echo "   la section 'Étapes' du README si tu es bloqué."
+  echo "🔧 Some checks are still failing. Look at the ❌ above and re-read"
+  echo "   the 'Steps' section of the README if you are stuck."
   exit 1
 fi

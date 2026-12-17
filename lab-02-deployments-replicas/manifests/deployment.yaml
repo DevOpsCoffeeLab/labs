@@ -1,0 +1,41 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: coffee-api
+  namespace: devopscoffeelab-lab02
+  labels:
+    app: coffee-api
+spec:
+  # TODO: set the number of replicas to 3
+  replicas: 1
+
+  selector:
+    matchLabels:
+      # TODO: this selector must match the Pod template labels below
+      app: CHANGE-ME
+
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      # TODO: allow 1 extra Pod during an update, and never go below the desired count
+      maxSurge: 0
+      maxUnavailable: 1
+
+  template:
+    metadata:
+      labels:
+        app: coffee-api
+    spec:
+      containers:
+        - name: api
+          image: nginx:1.27-alpine
+          ports:
+            - containerPort: 80
+          # TODO: add a readinessProbe doing an HTTP GET on path "/" and port 80
+          # Structure hint:
+          # readinessProbe:
+          #   httpGet:
+          #     path: ...
+          #     port: ...
+          #   initialDelaySeconds: 2
+          #   periodSeconds: 5

@@ -1,4 +1,4 @@
-# Solution de référence — n'y jette un œil qu'après avoir essayé sérieusement.
+# Reference solution — only take a look after making a serious attempt.
 apiVersion: v1
 kind: Pod
 metadata:
@@ -26,7 +26,7 @@ spec:
       args:
         - |
           while true; do
-            echo "$(date -Iseconds) - requête simulée traitée" >> /var/log/shared/access.log
+            echo "$(date -Iseconds) - simulated request handled" >> /var/log/shared/access.log
             sleep 5
           done
       volumeMounts:

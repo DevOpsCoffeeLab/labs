@@ -1,47 +1,77 @@
-# DevOpsCoffeeLab — Labs
+# DevOpsCoffeeLab — Labs ☕
 
-Des labs pratiques pour apprendre Kubernetes, Helm, ArgoCD et l'IaC en manipulant de vrais clusters — pas en cochant des cases de QCM.
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-DevOpsCoffeeLab-0A66C2?logo=linkedin&logoColor=white)](https://linkedin.com/company/devopscoffeelab)
+![Labs](https://img.shields.io/badge/labs-2-brightgreen)
+![Level](https://img.shields.io/badge/level-beginner%20%E2%86%92%20intermediate-blue)
 
-Chaque lab est indépendant : un énoncé, un manifest de départ à compléter, un script de vérification automatique, et une solution de référence en dernier recours.
+> Learn Kubernetes and Helm, one coffee at a time.
 
-## Labs disponibles
+Hands-on labs to learn Kubernetes, Helm, ArgoCD and IaC by working on real clusters — not by ticking boxes in a quiz.
 
-| # | Lab | Thème | Niveau |
-|---|-----|-------|--------|
-| 01 | [Pods vs conteneurs](./lab-01-pods-vs-containers) | Kubernetes — Pods multi-conteneurs | Débutant |
+Each lab is self-contained: a problem statement, a starter manifest to complete, an automatic verification script, and a reference solution as a last resort.
 
-*(cette table grandit à chaque nouveau lab publié)*
+## Who is it for?
 
-## Comment utiliser un lab
+- Developers and ops people who have read the Kubernetes docs but never *felt* how things work
+- Junior DevOps / Platform engineers preparing for real-world work or the CKA/CKAD
+- Anyone who prefers breaking a local cluster to memorizing definitions
 
-1. Va dans le dossier du lab qui t'intéresse
-2. Lis son `README.md` — chaque lab a son propre contexte, ses objectifs et ses prérequis
-3. Complète les fichiers marqués `# TODO`
-4. Lance le script `verify/verify.sh` du lab pour valider ton travail automatiquement
-5. Si tu es bloqué, la solution de référence est dans le dossier `solution/` — mais essaie sérieusement avant
+Everything runs on a **local cluster** (kind, minikube or Docker Desktop): no cloud account, no credit card.
 
-## Convention de structure
+## Quick start
 
-Chaque lab suit la même organisation :
+```bash
+git clone https://github.com/devopscoffeelab/labs.git
+cd labs
+kind create cluster --name coffeelab   # or use minikube / Docker Desktop
+cd lab-01-pods-vs-containers && cat README.md
+```
+
+## Available labs
+
+| # | Lab | Topic | Level |
+|---|-----|-------|-------|
+| 01 | [Pods vs containers](./lab-01-pods-vs-containers) | Kubernetes — multi-container Pods | Beginner |
+| 02 | [Deployments and ReplicaSets](./lab-02-deployments-replicas) | Kubernetes — self-healing, rolling update, rollback | Beginner |
+
+*(this table grows with every new lab published)*
+
+## How to use a lab
+
+1. Go to the folder of the lab you are interested in
+2. Read its `README.md` — each lab has its own context, objectives and prerequisites
+3. Complete the files marked `# TODO`
+4. Run the lab's `verify/verify.sh` script to validate your work automatically
+5. If you are stuck, the reference solution is in the `solution/` folder — but make a serious attempt first
+
+## Structure convention
+
+Every lab follows the same layout:
 
 ```
-lab-XX-nom-du-lab/
-├── README.md              # contexte, objectifs, étapes
-├── manifests/              # fichiers de départ avec des TODO
+lab-XX-lab-name/
+├── README.md              # context, objectives, steps
+├── manifests/             # starter files with TODOs
 ├── verify/
-│   └── verify.sh           # script de vérification automatique
-└── solution/                # solution de référence
+│   └── verify.sh          # automatic verification script
+└── solution/              # reference solution
 ```
 
-## Prérequis généraux
+## General prerequisites
 
-- `kubectl` configuré sur un cluster local ([kind](https://kind.sigs.k8s.io/), [minikube](https://minikube.sigs.k8s.io/), ou Docker Desktop)
-- Pour les futurs labs Helm/ArgoCD : `helm` et/ou `argocd` CLI installés (précisé lab par lab)
+- `kubectl` configured against a local cluster ([kind](https://kind.sigs.k8s.io/), [minikube](https://minikube.sigs.k8s.io/), or Docker Desktop)
+- For the upcoming Helm/ArgoCD labs: `helm` and/or the `argocd` CLI installed (specified lab by lab)
 
-## Contribuer / workflow de développement
+## Contributing / development workflow
 
-Ce repo suit une convention de branches et de commits stricte. Voir [CONTRIBUTING.md](./CONTRIBUTING.md) pour le détail complet.
+This repo follows a strict branch and commit convention. See [CONTRIBUTING.md](./CONTRIBUTING.md) for the full details.
 
-## Une question, un bug, une idée de lab ?
+## Roadmap
 
-Ouvre une issue sur ce repo, ou viens en discuter sur [LinkedIn — DevOpsCoffeeLab](https://linkedin.com/company/devopscoffeelab).
+Upcoming topics (order may change): readiness and liveness probes, ConfigMaps and Secrets, Services and networking, Helm charts, GitOps with ArgoCD, Terraform basics.
+
+Want a specific topic? Open an issue with the `lab-idea` label.
+
+## A question, a bug, a lab idea?
+
+Open an issue on this repo, or come and discuss it on [LinkedIn — DevOpsCoffeeLab](https://linkedin.com/company/devopscoffeelab).

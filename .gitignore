@@ -2,7 +2,7 @@
 .DS_Store
 Thumbs.db
 
-# Éditeurs
+# Editors
 .vscode/
 .idea/
 *.swp
@@ -28,7 +28,7 @@ charts/*.tgz
 crash.log
 crash.*.log
 
-# Logs et fichiers temporaires générés pendant les labs
+# Logs and temporary files generated during the labs
 *.log
 /tmp/
 
