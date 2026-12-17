@@ -1,8 +1,31 @@
-# DevOpsCoffeeLab — Labs
+# DevOpsCoffeeLab — Labs ☕
+
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-DevOpsCoffeeLab-0A66C2?logo=linkedin&logoColor=white)](https://linkedin.com/company/devopscoffeelab)
+![Labs](https://img.shields.io/badge/labs-2-brightgreen)
+![Level](https://img.shields.io/badge/level-beginner%20%E2%86%92%20intermediate-blue)
+
+> Learn Kubernetes and Helm, one coffee at a time.
 
 Hands-on labs to learn Kubernetes, Helm, ArgoCD and IaC by working on real clusters — not by ticking boxes in a quiz.
 
 Each lab is self-contained: a problem statement, a starter manifest to complete, an automatic verification script, and a reference solution as a last resort.
+
+## Who is it for?
+
+- Developers and ops people who have read the Kubernetes docs but never *felt* how things work
+- Junior DevOps / Platform engineers preparing for real-world work or the CKA/CKAD
+- Anyone who prefers breaking a local cluster to memorizing definitions
+
+Everything runs on a **local cluster** (kind, minikube or Docker Desktop): no cloud account, no credit card.
+
+## Quick start
+
+```bash
+git clone https://github.com/devopscoffeelab/labs.git
+cd labs
+kind create cluster --name coffeelab   # or use minikube / Docker Desktop
+cd lab-01-pods-vs-containers && cat README.md
+```
 
 ## Available labs
 
@@ -41,6 +64,12 @@ lab-XX-lab-name/
 ## Contributing / development workflow
 
 This repo follows a strict branch and commit convention. See [CONTRIBUTING.md](./CONTRIBUTING.md) for the full details.
+
+## Roadmap
+
+Upcoming topics (order may change): readiness and liveness probes, ConfigMaps and Secrets, Services and networking, Helm charts, GitOps with ArgoCD, Terraform basics.
+
+Want a specific topic? Open an issue with the `lab-idea` label.
 
 ## A question, a bug, a lab idea?
 
